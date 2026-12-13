@@ -12,98 +12,256 @@
     },
     {
       "Index": 1,
-      "Timestamp": "2026-12-13T17:39:15.2919434+01:00",
+      "Timestamp": "2026-12-13T19:07:05.3109401+01:00",
       "Transactions": [
         {
-          "Id": "c2313753-c490-4d96-a724-0339d0334c61",
+          "Id": "05ce0f49-8315-405a-8702-d48af768e629",
           "From": "COINBASE",
-          "To": "35b45ed0f926715f78fc95c961882ec7f1ad677b",
+          "To": "4f8907e6ff603a90b4aa9ca44e53d01cf43d7bc3",
           "Amount": 10,
           "Fee": 0,
-          "Timestamp": "2026-12-13T16:39:15.2914113Z",
+          "Timestamp": "2026-12-13T18:07:05.3103926Z",
           "Signature": "",
           "PublicKey": null,
           "IsCoinbase": true
         }
       ],
       "PreviousHash": "097dca4a76911516850ca8066fa81adee63849d7e70b0eabec4cb47ffdc6c8d5",
-      "Nonce": 19,
-      "Hash": "044590bd103a8c45ccd76bf34ab84db6649d6c5d23c4e0ab47e9f59fb6b37eb2",
+      "Nonce": 7,
+      "Hash": "0d285f2fe916f927149110177e154d95c7d36568b3108d0688e0399f37f1fb85",
       "MiningDuration": 0,
       "Difficulty": 1
     },
     {
       "Index": 2,
-      "Timestamp": "2026-12-13T17:39:45.9074712+01:00",
+      "Timestamp": "2026-12-13T19:07:42.6162994+01:00",
       "Transactions": [
         {
-          "Id": "669d0457-d123-421d-8646-b9f24a883e02",
+          "Id": "ae8e8b5f-a98a-4b2c-94ef-e578be839250",
           "From": "COINBASE",
-          "To": "35b45ed0f926715f78fc95c961882ec7f1ad677b",
+          "To": "647ded5581e8f97f0fadc0480335553b3b1d00d0",
           "Amount": 10,
           "Fee": 0,
-          "Timestamp": "2026-12-13T16:39:45.9073589Z",
+          "Timestamp": "2026-12-13T18:07:42.6158478Z",
           "Signature": "",
           "PublicKey": null,
           "IsCoinbase": true
         }
       ],
-      "PreviousHash": "044590bd103a8c45ccd76bf34ab84db6649d6c5d23c4e0ab47e9f59fb6b37eb2",
-      "Nonce": 457,
-      "Hash": "0047de3bc5bf55028739b0bd12ebcb35a8c23442d2b8bca782160f3bd6f4fb86",
+      "PreviousHash": "0d285f2fe916f927149110177e154d95c7d36568b3108d0688e0399f37f1fb85",
+      "Nonce": 10,
+      "Hash": "09f98cd4c18136343e9a57366b5f36b6e1f22e28219551ee2e60cbf2e07c2a08",
+      "MiningDuration": 0,
+      "Difficulty": 1
+    },
+    {
+      "Index": 3,
+      "Timestamp": "2026-12-13T19:19:18.520036+01:00",
+      "Transactions": [
+        {
+          "Id": "7e108ae6-d30f-4302-b9a6-8189b047708e",
+          "From": "COINBASE",
+          "To": "647ded5581e8f97f0fadc0480335553b3b1d00d0",
+          "Amount": 12,
+          "Fee": 0,
+          "Timestamp": "2026-12-13T18:19:18.5162314Z",
+          "Signature": "",
+          "PublicKey": null,
+          "IsCoinbase": true
+        },
+        {
+          "Id": "3155cf23-8136-4398-bb6a-70c402b304a7",
+          "From": "4f8907e6ff603a90b4aa9ca44e53d01cf43d7bc3",
+          "To": "01223495a7329a15bfbd976b217e81c1ba4007cc",
+          "Amount": 2,
+          "Fee": 2,
+          "Timestamp": "2026-12-13T18:19:14.7849409Z",
+          "Signature": "Ac+uTFjWUjz0f0zRF5hj16GY9+MVw/LfhkRl0mmnYDlYQW0wTstGPIyeenC11y+fr4zr311p1LMhLT/nfIHADPYCAVkxmw3tammKOCuFKURZAmtmdS9clqB08B4jwOy/BfA2S5og8fj+/W7Qs66RBF0XyylljaGus6JL1A39Yf91IU6Q",
+          "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAuaG857pfQ8mQ+e6GDVCaPzR6WnljGgmdl2XBpxqwjOxcZ/QUZjV0Qy5EN0zBw4AFWFv4AetXfQnHLae3Pq+YZ5oB16X26Xd3uA5kxtWK2Mq/mV7eqbAB5VinsEKRSszaM9tMaRrwo+Dhrx6dK5b5P11eTyETweY8rAB7baD5jjAgWEc=",
+          "IsCoinbase": false
+        }
+      ],
+      "PreviousHash": "09f98cd4c18136343e9a57366b5f36b6e1f22e28219551ee2e60cbf2e07c2a08",
+      "Nonce": 13,
+      "Hash": "005ec2aa5ce63a85088cd25bc8aa613cc440ed205abb7ba84afc511f9f3f381b",
       "MiningDuration": 0,
       "Difficulty": 2
     },
     {
-      "Index": 3,
-      "Timestamp": "2026-12-13T17:44:42.5060238+01:00",
+      "Index": 4,
+      "Timestamp": "2026-12-13T19:35:53.8318132+01:00",
       "Transactions": [
         {
-          "Id": "7c390720-f139-4b20-b5a4-72f6aa1eed53",
+          "Id": "cb1550f1-712f-451d-a858-d0bb30d7a7cb",
           "From": "COINBASE",
-          "To": "5e395636b24481f02e51ae00208445086bf70f3e",
+          "To": "4f8907e6ff603a90b4aa9ca44e53d01cf43d7bc3",
+          "Amount": 11,
+          "Fee": 0,
+          "Timestamp": "2026-12-13T18:35:53.8282857Z",
+          "Signature": "",
+          "PublicKey": null,
+          "IsCoinbase": true
+        },
+        {
+          "Id": "6bc3ed35-b521-4adb-ad46-00cf1ed3688b",
+          "From": "4f8907e6ff603a90b4aa9ca44e53d01cf43d7bc3",
+          "To": "01223495a7329a15bfbd976b217e81c1ba4007cc",
+          "Amount": 2,
+          "Fee": 1,
+          "Timestamp": "2026-12-13T18:07:34.1432591Z",
+          "Signature": "AeJ8MXErkV7M28Vge68wxHfzJXzd/+27KMmzUM5izxL5nVDit+c6duxa0RC8mao+AGorf+3rI5/WLd2kGbFt+dblAALM5hmPJCleZCJ7zqcUKoFbP6jHfZIwweFe5aceqWt4wATBj+nSBmlz72miOZrHhc4KVUQieJBYoCP+1eBL8odL",
+          "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAuaG857pfQ8mQ+e6GDVCaPzR6WnljGgmdl2XBpxqwjOxcZ/QUZjV0Qy5EN0zBw4AFWFv4AetXfQnHLae3Pq+YZ5oB16X26Xd3uA5kxtWK2Mq/mV7eqbAB5VinsEKRSszaM9tMaRrwo+Dhrx6dK5b5P11eTyETweY8rAB7baD5jjAgWEc=",
+          "IsCoinbase": false
+        }
+      ],
+      "PreviousHash": "005ec2aa5ce63a85088cd25bc8aa613cc440ed205abb7ba84afc511f9f3f381b",
+      "Nonce": 10,
+      "Hash": "009ab08bea1bfee23be152293007880ef8ce549f72fbc78af1cb06de4517fb78",
+      "MiningDuration": 0,
+      "Difficulty": 2
+    },
+    {
+      "Index": 5,
+      "Timestamp": "2026-12-13T19:36:26.6509382+01:00",
+      "Transactions": [
+        {
+          "Id": "699110d5-97c6-4199-a5c6-da2bdca5d0f0",
+          "From": "COINBASE",
+          "To": "96c9f83e2925a087462b5afd954365705758f4af",
           "Amount": 10,
           "Fee": 0,
-          "Timestamp": "2026-12-13T16:44:42.5055611Z",
+          "Timestamp": "2026-12-13T18:36:26.6505009Z",
           "Signature": "",
           "PublicKey": null,
           "IsCoinbase": true
         }
       ],
-      "PreviousHash": "0047de3bc5bf55028739b0bd12ebcb35a8c23442d2b8bca782160f3bd6f4fb86",
-      "Nonce": 27,
-      "Hash": "002e5e335b339ef1d01a57efaf6ce5c96760277913f243bb1de195161ab39821",
+      "PreviousHash": "009ab08bea1bfee23be152293007880ef8ce549f72fbc78af1cb06de4517fb78",
+      "Nonce": 752,
+      "Hash": "00069bc2992e866017277d7196bfe34c7960314732796ff077c79dd43e18f3fe",
       "MiningDuration": 0,
-      "Difficulty": 1
+      "Difficulty": 3
+    },
+    {
+      "Index": 6,
+      "Timestamp": "2026-12-13T19:36:28.3994872+01:00",
+      "Transactions": [
+        {
+          "Id": "17a64a4f-5438-4adc-8883-cdd5f7b66326",
+          "From": "COINBASE",
+          "To": "96c9f83e2925a087462b5afd954365705758f4af",
+          "Amount": 10,
+          "Fee": 0,
+          "Timestamp": "2026-12-13T18:36:28.3994705Z",
+          "Signature": "",
+          "PublicKey": null,
+          "IsCoinbase": true
+        }
+      ],
+      "PreviousHash": "00069bc2992e866017277d7196bfe34c7960314732796ff077c79dd43e18f3fe",
+      "Nonce": 7843,
+      "Hash": "0000b52c588d14429756ab675d88f5e4c56086ff74958d35f9d7077c8d1861b7",
+      "MiningDuration": 0,
+      "Difficulty": 4
+    },
+    {
+      "Index": 7,
+      "Timestamp": "2026-12-13T19:37:23.7362284+01:00",
+      "Transactions": [
+        {
+          "Id": "7615b268-3d6a-4582-b1d1-9d86bd0902e9",
+          "From": "COINBASE",
+          "To": "647ded5581e8f97f0fadc0480335553b3b1d00d0",
+          "Amount": 11,
+          "Fee": 0,
+          "Timestamp": "2026-12-13T18:37:23.7320268Z",
+          "Signature": "",
+          "PublicKey": null,
+          "IsCoinbase": true
+        },
+        {
+          "Id": "83050ff9-25da-4f32-86ee-9b0a9d8f7f0b",
+          "From": "96c9f83e2925a087462b5afd954365705758f4af",
+          "To": "01223495a7329a15bfbd976b217e81c1ba4007cc",
+          "Amount": 1,
+          "Fee": 1,
+          "Timestamp": "2026-12-13T18:36:42.6826873Z",
+          "Signature": "ALqsfPxo6TuiqRODjBjZnIKKLqRl19iUBExzz4SBbCmgQ+Gjuqn1h33hY+qLpXhjKkvXas1BvRy4XkSiIY3DCVhzAV431t7lyjqBgCEhtAukVbSqA1TnEiwfmkvNslhNYgbSIW/FaNifjRNQtaKurJyl2iJCtR9x96wMg/d/9lTcWa76",
+          "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAOH3f2/i+AErJLTdXPiFJDC5aSCv7Dpz46XTF3HZuNTpwFLsKRMhehibWwCgtJqR6oyXf9b18l47enSDlKImwkgMBOA/qrH1OXQxdpKjhb4A7yUthHyP0hyaFJMX3CMlccxfRSgAVWa4nSqxA8VO9ZyUnFDGn1EOtQ6zI0B4xrRszWIk=",
+          "IsCoinbase": false
+        }
+      ],
+      "PreviousHash": "0000b52c588d14429756ab675d88f5e4c56086ff74958d35f9d7077c8d1861b7",
+      "Nonce": 3142090,
+      "Hash": "00000a7229106854153da54d18168b91d9c0faaa98b40a3f3e528ea307a62358",
+      "MiningDuration": 7,
+      "Difficulty": 5
+    },
+    {
+      "Index": 8,
+      "Timestamp": "2026-12-13T19:41:27.133704+01:00",
+      "Transactions": [
+        {
+          "Id": "e5b82600-0483-4f62-93a4-ec095c26c8e2",
+          "From": "COINBASE",
+          "To": "647ded5581e8f97f0fadc0480335553b3b1d00d0",
+          "Amount": 12,
+          "Fee": 0,
+          "Timestamp": "2026-12-13T18:41:27.1303392Z",
+          "Signature": "",
+          "PublicKey": null,
+          "IsCoinbase": true
+        },
+        {
+          "Id": "c32a6e96-4ba9-4094-a4de-da2e488b0f6e",
+          "From": "4f8907e6ff603a90b4aa9ca44e53d01cf43d7bc3",
+          "To": "62974c0118c7560e8a4441fa1ba5bcd65c84676d",
+          "Amount": 5,
+          "Fee": 2,
+          "Timestamp": "2026-12-13T18:41:21.7519229Z",
+          "Signature": "ALboAkIBELTZt+TxBbN+7qBkV1hUPqkP9TviJv5y1imWHV3O3n23Q0P9bkv1R1uA1n4zgLDtSiyzsTQiaBFhj2H6AONyKyxC8QVv3zuvIMnjb1YKP+AiXgjGvwWT+DD8i31818Z9gKqQqrfd0qS4XKmd0jUWRWIvdZe/ju4TNj+XSH3D",
+          "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAuaG857pfQ8mQ+e6GDVCaPzR6WnljGgmdl2XBpxqwjOxcZ/QUZjV0Qy5EN0zBw4AFWFv4AetXfQnHLae3Pq+YZ5oB16X26Xd3uA5kxtWK2Mq/mV7eqbAB5VinsEKRSszaM9tMaRrwo+Dhrx6dK5b5P11eTyETweY8rAB7baD5jjAgWEc=",
+          "IsCoinbase": false
+        }
+      ],
+      "PreviousHash": "00000a7229106854153da54d18168b91d9c0faaa98b40a3f3e528ea307a62358",
+      "Nonce": 10627,
+      "Hash": "00005c2ee93f386f2903d065dffc476b0ace5fe3e1caa7a3556e5ec86adaba41",
+      "MiningDuration": 0,
+      "Difficulty": 4
     }
   ],
   "Mempool": [],
   "Wallets": [
     {
       "Name": "Alice",
-      "Address": "2c03a92261f49002c8470fcfcc482f4070d05dc1",
-      "PrivateKey": "MIHcAgEBBEIBocvNUNQpFEXUQT9TCkVostGMgPDSahVJ756EP3Vu3L9A3ij0/rvd9Lk0xOUch1DIF9kIU5c1TNTvK8ST4klFKICgBwYFK4EEACOhgYkDgYYABAAJND+QfRA0cE1RGN3owFfLR7V4oamTaVowBh7Z6G4WvNEav/HEW7HRI+XH9E2JB24gKVZq0NlB/SH0u+ofYx+dDQDE4Tgg7W8k9/0iSjHF1iBlF4QeJo8G03dTFck3GYq/wpf9paDFF6XPHD3EPswBTBsaWtmvLD95mfjOm3YPJ0/TGw==",
-      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQACTQ/kH0QNHBNURjd6MBXy0e1eKGpk2laMAYe2ehuFrzRGr/xxFux0SPlx/RNiQduIClWatDZQf0h9LvqH2MfnQ0AxOE4IO1vJPf9IkoxxdYgZReEHiaPBtN3UxXJNxmKv8KX/aWgxRelzxw9xD7MAUwbGlrZryw/eZn4zpt2DydP0xs="
+      "Address": "647ded5581e8f97f0fadc0480335553b3b1d00d0",
+      "PrivateKey": "MIHcAgEBBEIAlUXCewGV8Nn1PRGgGlAm2V7wLDvFxzaQ6zWxuwwPvY4eAMvUqh6DL0iAZ7avBbiPWkq0Pb70aDlRMioj0akAuQqgBwYFK4EEACOhgYkDgYYABAGKILhvFbwjGGLgvXP8EIrTGy7WZypN4AuUw1ff1bWTI+is2moueEwziydYQ8dW3F0c89ZGWQ1Xk4te5BmtSgrIawAGP5MzPcXp/OCyq7y2/Fkhbrz9q4BrN/UCnPrmYT4ZN89T93/0GBPgcF8V07fGKVOK2a56bXuxvscdEmLC5aw0Qw==",
+      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBiiC4bxW8Ixhi4L1z/BCK0xsu1mcqTeALlMNX39W1kyPorNpqLnhMM4snWEPHVtxdHPPWRlkNV5OLXuQZrUoKyGsABj+TMz3F6fzgsqu8tvxZIW68/auAazf1Apz65mE+GTfPU/d/9BgT4HBfFdO3xilTitmuem17sb7HHRJiwuWsNEM="
     },
     {
       "Name": "Bob",
-      "Address": "5e395636b24481f02e51ae00208445086bf70f3e",
-      "PrivateKey": "MIHcAgEBBEIAwRKbqQj/R9gBoW2JClq/dcsGvbocGtVMU6YTfpL+gruuhqeDNU43zH+bSWQijMexii9g38Dmn+/H3tfMWu50CqWgBwYFK4EEACOhgYkDgYYABAE/wYdKXLPUly/y/qX59pPVXv82sczXJ8tItNgUt1JdAWMTT2Q+39FPb5kS2eTkH9uIKbiPF/S06M7Y1I/CJwpu1wACVO62FnyfCQFLVTnDADsHZ29cPw3eKRwShEEvoj4/3D5FHY2utIDW6TOdLFG348RJ98NDAKG/hJybQOBCNKZJ2w==",
-      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBP8GHSlyz1Jcv8v6l+faT1V7/NrHM1yfLSLTYFLdSXQFjE09kPt/RT2+ZEtnk5B/biCm4jxf0tOjO2NSPwicKbtcAAlTuthZ8nwkBS1U5wwA7B2dvXD8N3ikcEoRBL6I+P9w+RR2NrrSA1ukznSxRt+PESffDQwChv4Scm0DgQjSmSds="
+      "Address": "e497ea616732f23536c470a61f57dbdb863aaa5b",
+      "PrivateKey": "MIHcAgEBBEIAEru2Ot5UizAJrpvQ54eevBgbxgqhZhl99ervbVFpyRog3v9URsonnSWCE63lSVCu+wK8/PNZ9gtsOfQnN/gYty+gBwYFK4EEACOhgYkDgYYABAFozVkbPUnOwk65e/NN821kRjvJ2xIBUXOyIy7w//tO8iaLd19CRl0gh9V9s/7MjLU8QkadyOHiqzzfK7oWQdOXAwE0KEA3aXFzBbNV02L4qDmjHHAHzW7sDI3vs9+PnW3a0nmxSQC1bZxT3GCsOESivKd1VwB0g/HHR98I+FvBVdbu0Q==",
+      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBaM1ZGz1JzsJOuXvzTfNtZEY7ydsSAVFzsiMu8P/7TvImi3dfQkZdIIfVfbP+zIy1PEJGncjh4qs83yu6FkHTlwMBNChAN2lxcwWzVdNi+Kg5oxxwB81u7AyN77Pfj51t2tJ5sUkAtW2cU9xgrDhEoryndVcAdIPxx0ffCPhbwVXW7tE="
     },
     {
       "Name": "Charlie",
-      "Address": "ac1315f198a4aea3ea747896b06765b04d0f0451",
-      "PrivateKey": "MIHcAgEBBEIArz4XfWrrmSmLJpJlMkp/7gQJYNnmfpnEo+3YXyma1B7sj+LrQv9nMSOf1k5mi2b3EiM619bArGTmMLWSolgD6zigBwYFK4EEACOhgYkDgYYABACgxKE2ccpJFZ7inCkLojOGwId5ut9Zzvp+R3m7vP2JBlTGN7x5L1g6GL1GTk04L0juOzlJyQ49qh96u1VCcUY3EQDXIBevLCaaATNlWvJ1HulKin2EEuDgKk/3JvbNqRvmoD3TDkdW429zretBJVB7qmC8l/d1ex5v9fS3MWKmncrdgg==",
-      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAoMShNnHKSRWe4pwpC6IzhsCHebrfWc76fkd5u7z9iQZUxje8eS9YOhi9Rk5NOC9I7js5SckOPaofertVQnFGNxEA1yAXrywmmgEzZVrydR7pSop9hBLg4CpP9yb2zakb5qA90w5HVuNvc63rQSVQe6pgvJf3dXseb/X0tzFipp3K3YI="
+      "Address": "01223495a7329a15bfbd976b217e81c1ba4007cc",
+      "PrivateKey": "MIHcAgEBBEIBIFp99ynWPSAK4SAoqH4U30zKBComRWvomUxjuQgghtRQTRfaoQzHf73Bm5WsH4OL8dCiyAlf8CRdJHnUjDY01uugBwYFK4EEACOhgYkDgYYABABmFq8A1+Klu+5ZJzRmc+aMVGMy0p356hFQAR3/FjDePWyF6/Zmbzb5xxlAqrZ1z4dgbxYcrvxm4n3YrmJG1VT/0wHARue360hfrrOvsREucU0mas0+Fsjjj10yx16Z+T4h3DyAkwaoXQHitHallyweMOg39Pt1s0nf/wkIUegbuyLZBA==",
+      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAZhavANfipbvuWSc0ZnPmjFRjMtKd+eoRUAEd/xYw3j1shev2Zm82+ccZQKq2dc+HYG8WHK78ZuJ92K5iRtVU/9MBwEbnt+tIX66zr7ERLnFNJmrNPhbI449dMsdemfk+Idw8gJMGqF0B4rR2pZcsHjDoN/T7dbNJ3/8JCFHoG7si2QQ="
     }
   ],
-  "ActiveWalletAddress": "5e395636b24481f02e51ae00208445086bf70f3e",
+  "ActiveWalletAddress": "647ded5581e8f97f0fadc0480335553b3b1d00d0",
   "Peers": [
     {
       "IpAddress": "127.0.0.1",
       "Port": 5000
+    },
+    {
+      "IpAddress": "127.0.0.1",
+      "Port": 7000
     }
   ],
-  "Difficulty": 2
+  "Difficulty": 5
 }

@@ -229,7 +229,17 @@ public class MyBlockChain
         {
             return false;
         }
+
         Chain.Add(block);
+
+        Difficulty = block.Difficulty;
+
+        AdjustDifficulty();
+
+        Mempool.RemoveTransactions(block.Transactions);
+
+        RestoreMempool(Mempool.Transactions.ToList());
+
         return true;
     }
     public BigInteger GetChainWork(List<Block> chain)
@@ -244,32 +254,49 @@ public class MyBlockChain
 
     public bool TryReplaceChain(List<Block> newChain)
     {
-        if (newChain.Count <= Chain.Count)
+        if (newChain == null ||
+            newChain.Count <= Chain.Count)
         {
             return false;
         }
-        var myChainWork = GetChainWork(Chain);
-        var newChainWork = GetChainWork(newChain);
-        if (newChainWork <= myChainWork)
+
+        var oldChain = Chain;
+
+        try
         {
-            return false;
-        }
-        if (!IsChainValid())
-        {
-            return false;
-        }
-        var transactions = Mempool.Transactions.Concat(Chain.SelectMany(b => b.Transactions)).Where(t => !t.IsCoinbase).DistinctBy(t => t.Id).ToList();
-        Chain = new List<Block>(newChain);
-        Mempool.RemoveTransactions(Mempool.Transactions.ToList());
-        foreach (var transaction in transactions)
-        {
-            if (!Mempool.Transactions.Any(t => t.Id == transaction.Id))
+            Chain = newChain;
+
+            if (!IsChainValid() ||
+                newChain[0].Hash != oldChain[0].Hash ||
+                GetChainWork(newChain) <= GetChainWork(oldChain))
             {
-                Mempool.AddTransaction(transaction);
+                return false;
             }
         }
-        return true;
+        catch
+        {
+            return false;
+        }
+        finally
+        {
+            Chain = oldChain;
+        }
 
+        var transactions = Mempool.Transactions
+            .Concat(oldChain.SelectMany(b => b.Transactions))
+            .Where(t => !t.IsCoinbase)
+            .DistinctBy(t => t.Id)
+            .ToList();
+
+        Chain = new List<Block>(newChain);
+
+        Difficulty = Chain.Last().Difficulty;
+
+        AdjustDifficulty();
+
+        RestoreMempool(transactions);
+
+        return true;
     }
 
     public bool RestoreChain(List<Block> chain, int difficulty)
@@ -300,32 +327,50 @@ public class MyBlockChain
         }
     }
 
-public void RestoreMempool(List<Transaction> transactions)
-{
-    Mempool.RemoveTransactions(
-        Mempool.Transactions.ToList());
-
-    foreach (var transaction in transactions)
+    public void RestoreMempool(List<Transaction> transactions)
     {
-        if (transaction.IsCoinbase)
-            continue;
-
-        bool confirmed = Chain
-            .SelectMany(b => b.Transactions)
-            .Any(t => t.Id == transaction.Id);
-
-        if (confirmed)
-            continue;
-
-        var result = _transactionService.ValidateBalance(
-            transaction,
-            Chain,
+        Mempool.RemoveTransactions(
             Mempool.Transactions.ToList());
 
-        if (result.IsValid)
+        foreach (var transaction in transactions)
         {
-            Mempool.AddTransaction(transaction);
+            try
+            {
+                if (transaction == null || transaction.IsCoinbase)
+                    continue;
+
+                bool confirmed = Chain
+                    .SelectMany(b => b.Transactions)
+                    .Any(t => t.Id == transaction.Id);
+
+                if (confirmed)
+                    continue;
+
+                var result = _transactionService.ValidateBalance(
+                    transaction,
+                    Chain,
+                    Mempool.Transactions.ToList());
+
+                if (result.IsValid)
+                {
+                    Mempool.AddTransaction(transaction);
+                }
+            }
+            catch
+            {
+                Console.WriteLine("Invalid pending transaction.");
+            }
         }
     }
-}
+    public decimal GetReservedBalance(string address)
+    {
+        return Mempool.Transactions
+            .Where(t => t.From == address)
+            .Sum(t => t.Amount + t.Fee);
+    }
+    public decimal GetAvailableBalance(string address)
+    {
+        return GetBalance(address)
+            - GetReservedBalance(address);
+    }
 }
