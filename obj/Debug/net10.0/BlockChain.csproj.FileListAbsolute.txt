@@ -1,0 +1,14 @@
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.GeneratedMSBuildEditorConfig.editorconfig
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.AssemblyInfoInputs.cache
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.AssemblyInfo.cs
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.csproj.CoreCompileInputs.cache
+E:\Step\Crypto\BlockChain\bin\Debug\net10.0\BlockChain.deps.json
+E:\Step\Crypto\BlockChain\bin\Debug\net10.0\BlockChain.runtimeconfig.json
+E:\Step\Crypto\BlockChain\bin\Debug\net10.0\BlockChain.dll
+E:\Step\Crypto\BlockChain\bin\Debug\net10.0\BlockChain.pdb
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.dll
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\refint\BlockChain.dll
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.pdb
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.genruntimeconfig.cache
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\ref\BlockChain.dll
+E:\Step\Crypto\BlockChain\bin\Debug\net10.0\BlockChain.exe
