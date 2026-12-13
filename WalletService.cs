@@ -39,5 +39,23 @@ public class WalletService
         }
         return true;
     }
+    public bool ValidateWallet(Wallet wallet)
+{
+    try
+    {
+        using var ecdsa = ECDsa.Create();
+
+        ecdsa.ImportECPrivateKey(wallet.PrivateKey, out _);
+
+        var publicKey = ecdsa.ExportSubjectPublicKeyInfo();
+
+        return publicKey.SequenceEqual(wallet.PublicKey)
+            && GetAddress(publicKey) == wallet.Address;
+    }
+    catch
+    {
+        return false;
+    }
+}
 
 }

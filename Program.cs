@@ -5,10 +5,8 @@ var displayService = new DisplayService();
 var transactionService = new TransactionService();
 var walletService = new WalletService();
 
-var aliceWallet = walletService.CreateWallet("Alice");
-var bobWallet = walletService.CreateWallet("Bob");
-var charlieWallet = walletService.CreateWallet("Charlie");
-var wallets = new[] { aliceWallet, bobWallet, charlieWallet };
+
+
 
 
 Console.Write("Enter port number for P2P service (e.g., 5000): ");
@@ -35,15 +33,84 @@ if (!System.Net.IPAddress.TryParse(peerIpInput, out _))
     Console.WriteLine("Invalid IP address.");
     return;
 }
+var storage = new NodeStorage(portInput);
+var state = storage.Load();
+
+if (state != null)
+{
+    if (!blockChainService.RestoreChain(
+        state.Blockchain, state.Difficulty))
+    {
+        Console.WriteLine("Saved blockchain is invalid.");
+        return;
+    }
+
+    blockChainService.RestoreMempool(state.Mempool);
+
+    Console.WriteLine("State loaded successfully.");
+    Console.WriteLine($"Blocks: {blockChainService.Chain.Count}");
+
+    WaitForKey();
+}
+
+var wallets = state?.Wallets.ToArray() ?? new[]
+{
+    walletService.CreateWallet("Alice"),
+    walletService.CreateWallet("Bob"),
+    walletService.CreateWallet("Charlie")
+};
+
+var aliceWallet = FindWallet(wallets, "Alice")!;
+var bobWallet = FindWallet(wallets, "Bob")!;
+var charlieWallet = FindWallet(wallets, "Charlie")!;
+
+var activeWallet = wallets.FirstOrDefault(
+    w => w.Address == state?.ActiveWalletAddress)
+    ?? wallets[0];
+
 
 var p2pServiceee = new p2pService(blockChainService, portInput);
-p2pServiceee.AddPeer(peerIpInput, peerPortInput);
+p2pServiceee.StateChanged += SaveState;
+
 _ = p2pServiceee.ListenForBlocksAsync();
+void SaveState()
+{
+    lock (blockChainService)
+    {
+        var nodeState = new NodeState
+        {
+            Blockchain = blockChainService.Chain,
+
+            Mempool = blockChainService
+                .Mempool.Transactions.ToList(),
+
+            Wallets = wallets.ToList(),
+
+            ActiveWalletAddress = activeWallet.Address,
+
+            Peers = p2pServiceee.GetPeers(),
+
+            Difficulty = blockChainService.Difficulty
+        };
+
+        storage.Save(nodeState);
+    }
+}
+p2pServiceee.AddPeer(peerIpInput, peerPortInput);
+if (state != null)
+{
+    foreach (var peer in state.Peers)
+    {
+        p2pServiceee.AddPeer(peer.IpAddress, peer.Port);
+    }
+}
 
 
+SaveState();
 while (true)
 {
     Console.Clear();
+    Console.WriteLine($"Active wallet: {activeWallet.Name}");
     Console.WriteLine("Select an option:");
     Console.WriteLine("1. Mine a new block");
     Console.WriteLine("2. Add transaction");
@@ -54,29 +121,37 @@ while (true)
     Console.WriteLine("7. Exit");
     Console.WriteLine("8. Test transaction validation");
     Console.WriteLine("9. Economy Audit");
+    Console.WriteLine("10. Sync chain");
+    Console.WriteLine("11. Select active wallet");
     Console.Write("Choice: ");
 
     var input = Console.ReadLine();
     switch (input)
     {
         case "1":
-            Console.Write("Miner name (Alice, Bob, Charlie): ");
-            var miner = FindWallet(wallets, Console.ReadLine());
+            var miner = activeWallet;
             if (miner == null)
             {
                 Console.WriteLine("Invalid wallet name.");
             }
             else
             {
-                var newBlock = blockChainService.MineBlock(miner.Address);
-                await p2pServiceee.SendBroadcastAsync("NewBlock", newBlock);
+                Block newBlock;
+
+                lock (blockChainService)
+                {
+                    newBlock = blockChainService.MineBlock(miner.Address);
+
+                    SaveState();
+                }
+
+                await p2pServiceee.SendBroadcastAsync("Block", newBlock);
             }
             WaitForKey();
             break;
 
         case "2":
-            Console.Write("Sender name (Alice, Bob, Charlie): ");
-            var sender = FindWallet(wallets, Console.ReadLine());
+           var sender = activeWallet;
             Console.Write("Recipient name (Alice, Bob, Charlie): ");
             var recipient = FindWallet(wallets, Console.ReadLine());
             Console.Write("Amount: ");
@@ -123,6 +198,10 @@ while (true)
                     else
                     {
                         var mempoolResult = blockChainService.Mempool.AddTransaction(transaction);
+                        if (mempoolResult.isValid)
+{
+    SaveState();
+}
                         Console.WriteLine(mempoolResult.errorMessage);
                     }
                 }
@@ -162,6 +241,8 @@ while (true)
             break;
 
         case "7":
+            SaveState();
+
             Console.WriteLine("Goodbye.");
             return;
         case "8":
@@ -196,9 +277,31 @@ while (true)
                 .Sum(transaction => transaction.Amount);
             Console.WriteLine($"Total Transaction Fees: {transactionFees}");
             Console.WriteLine($"Total Mined Amount: {minedAmounts}");
-                        WaitForKey();
+            WaitForKey();
 
             break;
+
+        case "10":
+            await p2pServiceee.SyncChainAsync();
+            WaitForKey();
+            break;
+            case "11":
+    Console.Write("Wallet name: ");
+
+    var selected = FindWallet(wallets, Console.ReadLine());
+
+    if (selected != null)
+    {
+        activeWallet = selected;
+
+        SaveState();
+
+        Console.WriteLine(
+            $"Active wallet: {activeWallet.Name}");
+    }
+
+    WaitForKey();
+    break;
         default:
             Console.WriteLine("Invalid option.");
             WaitForKey();

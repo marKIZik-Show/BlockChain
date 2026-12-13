@@ -12,3 +12,4 @@ E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.pdb
 E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.genruntimeconfig.cache
 E:\Step\Crypto\BlockChain\obj\Debug\net10.0\ref\BlockChain.dll
 E:\Step\Crypto\BlockChain\bin\Debug\net10.0\BlockChain.exe
+E:\Step\Crypto\BlockChain\obj\Debug\net10.0\BlockChain.sourcelink.json

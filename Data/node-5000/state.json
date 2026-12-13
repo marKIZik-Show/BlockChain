@@ -1,0 +1,65 @@
+{
+  "Blockchain": [
+    {
+      "Index": 0,
+      "Timestamp": "0001-01-01T00:00:00Z",
+      "Transactions": [],
+      "PreviousHash": "0",
+      "Nonce": 21,
+      "Hash": "097dca4a76911516850ca8066fa81adee63849d7e70b0eabec4cb47ffdc6c8d5",
+      "MiningDuration": 0,
+      "Difficulty": 1
+    },
+    {
+      "Index": 1,
+      "Timestamp": "2026-12-13T17:44:23.6467245+01:00",
+      "Transactions": [
+        {
+          "Id": "fbfd6667-0166-41f1-94e5-c694111bbba4",
+          "From": "COINBASE",
+          "To": "35b45ed0f926715f78fc95c961882ec7f1ad677b",
+          "Amount": 10,
+          "Fee": 0,
+          "Timestamp": "2026-12-13T16:44:23.6460192Z",
+          "Signature": "",
+          "PublicKey": null,
+          "IsCoinbase": true
+        }
+      ],
+      "PreviousHash": "097dca4a76911516850ca8066fa81adee63849d7e70b0eabec4cb47ffdc6c8d5",
+      "Nonce": 82,
+      "Hash": "0573df7e84afc962483c48ad489f320038ce480720c15a8e566092e1129e26df",
+      "MiningDuration": 0,
+      "Difficulty": 1
+    }
+  ],
+  "Mempool": [],
+  "Wallets": [
+    {
+      "Name": "Alice",
+      "Address": "35b45ed0f926715f78fc95c961882ec7f1ad677b",
+      "PrivateKey": "MIHcAgEBBEIBS5cEnBZ7uTWe2I636SDgmQ60y3mZip1HzSPa+TwUYM4eh83z0Y73NLJU1kl7x59e1cquiz7MXBF8UyhHw6fTkwegBwYFK4EEACOhgYkDgYYABAC8AMQFZb12noVJqzdBuztNQ7EwvE/C+d+pOQT5YqMHv4ipb7ThE1YUpPK1Uqlq9vCeeQXLopqkdgEK9r7K/MIzSABGIkmu2BDkkH9mDaIcsJeNSLL7aKwsiSDFryKRunq2Y4rLjhOMrrb6izIUQ+rF4ZzB4KVNkwc5p9a16jJPuC3Uuw==",
+      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQAvADEBWW9dp6FSas3Qbs7TUOxMLxPwvnfqTkE+WKjB7+IqW+04RNWFKTytVKpavbwnnkFy6KapHYBCva+yvzCM0gARiJJrtgQ5JB/Zg2iHLCXjUiy+2isLIkgxa8ikbp6tmOKy44TjK62+osyFEPqxeGcweClTZMHOafWteoyT7gt1Ls="
+    },
+    {
+      "Name": "Bob",
+      "Address": "2a12282d8c775e1dd45489ac65cb22028ecaa393",
+      "PrivateKey": "MIHcAgEBBEIB6+VFRNNqfcfsIGy+Zl6ZzC49bCFkLx3jo6XA48OyhiO90nEVlG3/FeHPqB5f97QxkQUTODpOsWUGExyM+22Nx/2gBwYFK4EEACOhgYkDgYYABAE3L4tvOibz7xXbsRzwlE9DKllo0IKKvId0J/l2l+bpuZB1/YIKDxeZGnZUXph2voOutDzt/Tg4fZIPUpyfs0KxGQEVJ//idBu4Xlww/v/hEX+3SIN6FFll7FPPlxW1AZwkUoRrN0m7qEtUZXBNsx7WQLmxzUIqJqW3CtZHUPOWezsRbw==",
+      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBNy+Lbzom8+8V27Ec8JRPQypZaNCCiryHdCf5dpfm6bmQdf2CCg8XmRp2VF6Ydr6DrrQ87f04OH2SD1Kcn7NCsRkBFSf/4nQbuF5cMP7/4RF/t0iDehRZZexTz5cVtQGcJFKEazdJu6hLVGVwTbMe1kC5sc1CKialtwrWR1Dzlns7EW8="
+    },
+    {
+      "Name": "Charlie",
+      "Address": "ad103973ee1042b661c660453a6b8c8dee9c1df4",
+      "PrivateKey": "MIHcAgEBBEIAfeOksHR6jFBO6GOzhv5ZfdNM3dNGQuTgUHiM1gZHSYmJMhttYMNZEIgoniaJ7LiqtA27G60VIcezYEERKp7zrKGgBwYFK4EEACOhgYkDgYYABAAHC14Ch79twK2Ri1hMioAGvr1E4lqpPW5WfEWt29mqy0e9L0l8T+cd8ylz54Uo2QRwK9FmkbtiZX5VNTDek3wdbgDnDK+w/t8DFg+W4GuKofe5lxZsZjFUWmjsgYOedZ/0nVH5DppLwILcvMwtFCrr5G1a6OgTsNefjx8+b2/7SxwwFA==",
+      "PublicKey": "MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQABwteAoe/bcCtkYtYTIqABr69ROJaqT1uVnxFrdvZqstHvS9JfE/nHfMpc+eFKNkEcCvRZpG7YmV+VTUw3pN8HW4A5wyvsP7fAxYPluBriqH3uZcWbGYxVFpo7IGDnnWf9J1R+Q6aS8CC3LzMLRQq6+RtWujoE7DXn48fPm9v+0scMBQ="
+    }
+  ],
+  "ActiveWalletAddress": "35b45ed0f926715f78fc95c961882ec7f1ad677b",
+  "Peers": [
+    {
+      "IpAddress": "127.0.0.1",
+      "Port": 6000
+    }
+  ],
+  "Difficulty": 2
+}

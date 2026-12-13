@@ -1,8 +1,10 @@
 
 
+using System.Numerics;
+
 public class MyBlockChain
 {
-    public List<Block> Chain { get; } = new();
+    public List<Block> Chain { get; set; } = new();
     private readonly HashingService _hashingService = new();
 
     public int Difficulty { get; private set; } = 1;
@@ -16,7 +18,7 @@ public class MyBlockChain
 
     private readonly TransactionService _transactionService;
 
-    public Mempool Mempool { get; private set; } 
+    public Mempool Mempool { get; private set; }
 
     private readonly int _maxTransactionsPerBlock = 5;
 
@@ -41,7 +43,7 @@ public class MyBlockChain
         {
             Index = 0,
             Timestamp = new DateTime(1, 1, 1, 0, 0, 0, DateTimeKind.Utc),
-            Transactions = new List<Transaction> (),
+            Transactions = new List<Transaction>(),
             PreviousHash = "0",
         };
         _miningService.MineBlock(genesisBlock, Difficulty);
@@ -230,4 +232,100 @@ public class MyBlockChain
         Chain.Add(block);
         return true;
     }
+    public BigInteger GetChainWork(List<Block> chain)
+    {
+        BigInteger totalWork = 0;
+        foreach (var block in chain)
+        {
+            totalWork += BigInteger.Pow(2, block.Difficulty);
+        }
+        return totalWork;
+    }
+
+    public bool TryReplaceChain(List<Block> newChain)
+    {
+        if (newChain.Count <= Chain.Count)
+        {
+            return false;
+        }
+        var myChainWork = GetChainWork(Chain);
+        var newChainWork = GetChainWork(newChain);
+        if (newChainWork <= myChainWork)
+        {
+            return false;
+        }
+        if (!IsChainValid())
+        {
+            return false;
+        }
+        var transactions = Mempool.Transactions.Concat(Chain.SelectMany(b => b.Transactions)).Where(t => !t.IsCoinbase).DistinctBy(t => t.Id).ToList();
+        Chain = new List<Block>(newChain);
+        Mempool.RemoveTransactions(Mempool.Transactions.ToList());
+        foreach (var transaction in transactions)
+        {
+            if (!Mempool.Transactions.Any(t => t.Id == transaction.Id))
+            {
+                Mempool.AddTransaction(transaction);
+            }
+        }
+        return true;
+
+    }
+
+    public bool RestoreChain(List<Block> chain, int difficulty)
+    {
+        if (chain == null || chain.Count == 0 || difficulty < 1)
+            return false;
+
+        var oldChain = Chain;
+
+        try
+        {
+            Chain = chain;
+
+            if (!IsChainValid())
+            {
+                Chain = oldChain;
+                return false;
+            }
+
+            Difficulty = difficulty;
+
+            return true;
+        }
+        catch
+        {
+            Chain = oldChain;
+            return false;
+        }
+    }
+
+public void RestoreMempool(List<Transaction> transactions)
+{
+    Mempool.RemoveTransactions(
+        Mempool.Transactions.ToList());
+
+    foreach (var transaction in transactions)
+    {
+        if (transaction.IsCoinbase)
+            continue;
+
+        bool confirmed = Chain
+            .SelectMany(b => b.Transactions)
+            .Any(t => t.Id == transaction.Id);
+
+        if (confirmed)
+            continue;
+
+        var result = _transactionService.ValidateBalance(
+            transaction,
+            Chain,
+            Mempool.Transactions.ToList());
+
+        if (result.IsValid)
+        {
+            Mempool.AddTransaction(transaction);
+        }
+    }
+}
 }

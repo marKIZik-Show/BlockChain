@@ -56,6 +56,10 @@ public class TransactionService
         {
             return (false, "Invalid transaction signature.");
         }
+        if (new WalletService().GetAddress(publicKey) != transaction.From)
+{
+    return (false, "Public key does not match sender.");
+}
 
         return (true, string.Empty);
     }
